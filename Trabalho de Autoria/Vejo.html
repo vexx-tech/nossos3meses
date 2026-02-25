@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Melhor Visão 😽</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at bottom, #0d1b2a, #000814);
+  font-family:'Segoe UI', sans-serif;
+  color:white;
+}
+
+.nevoa{
+  position:absolute;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(123,44,191,0.15), transparent 60%);
+  animation: moverNevoa 80s linear infinite;
+  z-index:1;
+}
+
+@keyframes moverNevoa{
+  from{ transform:translate(-25%,-25%) rotate(0deg); }
+  to{ transform:translate(-25%,-25%) rotate(360deg); }
+}
+
+.lua{
+  position:absolute;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%, #fff, #ddd 40%, #bbb 70%, #999),
+    radial-gradient(circle at 60% 60%, rgba(0,0,0,0.15) 10%, transparent 20%),
+    radial-gradient(circle at 40% 70%, rgba(0,0,0,0.2) 8%, transparent 18%),
+    radial-gradient(circle at 70% 40%, rgba(0,0,0,0.15) 6%, transparent 16%);
+  box-shadow:0 0 100px rgba(255,255,255,0.4);
+  top:10%;
+  right:8%;
+  z-index:2;
+  transition: transform 0.2s ease;
+}
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  animation: piscar 2s infinite ease-in-out;
+  box-shadow:0 0 6px white;
+  cursor:pointer;
+  z-index:3;
+}
+
+@keyframes piscar{
+  0%,100%{opacity:0.3;}
+  50%{opacity:1;}
+}
+
+.const-star{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 15px white, 0 0 25px white;
+  animation: brilho 2s infinite alternate;
+  z-index:5;
+}
+
+@keyframes brilho{
+  from{ box-shadow:0 0 10px white; }
+  to{ box-shadow:0 0 25px white, 0 0 40px white; }
+}
+
+.linha{
+  position:absolute;
+  height:2px;
+  background:rgba(255,255,255,0.6);
+  transform-origin:left center;
+  z-index:4;
+}
+
+@keyframes desenharLinha{
+  to{
+    width: var(--largura);
+  }
+}
+
+@keyframes desenhar{
+  to{ transform: scaleX(1); }
+}
+
+.cadente{
+  position:absolute;
+  width:2px;
+  height:100px;
+  background:linear-gradient(-45deg, white, transparent);
+  opacity:0;
+  transform:rotate(45deg);
+  animation: cair 6s linear infinite;
+  z-index:3;
+}
+
+@keyframes cair{
+  0%{ top:-100px; left:100%; opacity:1;}
+  100%{ top:100%; left:-100px; opacity:0;}
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  padding:30px 40px;
+  border-radius:20px;
+  text-align:center;
+  font-size:1.3rem;
+  display:none;
+  z-index:10;
+  box-shadow:0 0 30px rgba(255,255,255,0.3);
+}
+
+.voltar{
+  position:fixed;
+  bottom:30px;
+  left:30px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#7b2cbf;
+  color:white;
+  cursor:pointer;
+  z-index:15;
+}
+
+@keyframes aparecer{
+  to{ opacity:1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nevoa" id="nevoa"></div>
+<div class="lua" id="lua"></div>
+<div class="popup" id="popup"></div>
+
+<button class="voltar" onclick="window.location.href='TrabalhoJS.html'">
+⬅ Voltar
+</button>
+
+<script>
+
+const mensagens = [
+  "Você é meu motivo para continuar 💫",
+  "3 meses que por mim se transformam em uma vida inteira 💜",
+  "Eu escolheria você em qualquer vida 🌙",
+  "Seu sorriso ilumina meu céu ☄️",
+  "Obrigado por existir comigo 🌟",
+  "Te farei a mulher mais feliz de toda a galáxia 🌌",
+  "Cada estrela aqui representa um motivo para te amar para todo o sempre ✨",
+  "Você é meu doce favorito🍫",
+  "O seu cheiro é o meu favorito nesse mundo inteiro 🌹",
+  "Você é minha melhor companhia 💍",
+  "Sua voz é melhor que qualquer canto ou ópera 🗣️",
+  "Mamma mia 🤌",
+  "Você é meu porto seguro 🩵",
+  "Embora haja muitas estrelas, você brilha mais que todas elas ✨"
+];
+
+for(let i=0;i<250;i++){
+  const estrela = document.createElement("div");
+  estrela.classList.add("star");
+  estrela.style.top = Math.random()*window.innerHeight+"px";
+  estrela.style.left = Math.random()*window.innerWidth+"px";
+  document.body.appendChild(estrela);
+}
+
+document.querySelectorAll(".star").forEach(estrela=>{
+  estrela.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    const popup = document.getElementById("popup");
+    popup.innerText =
+      mensagens[Math.floor(Math.random()*mensagens.length)];
+    popup.style.display = "block";
+  });
+});
+
+document.body.addEventListener("click",()=>{
+  document.getElementById("popup").style.display="none";
+});
+
+for(let i=0;i<4;i++){
+  const cadente = document.createElement("div");
+  cadente.classList.add("cadente");
+  cadente.style.animationDelay = (Math.random()*6)+"s";
+  document.body.appendChild(cadente);
+}
+
+let delayConstelacao = 0;
+
+function criarEstrela(x,y){
+  const s = document.createElement("div");
+  s.classList.add("const-star");
+  s.style.left = x+"%";
+  s.style.top = y+"%";
+
+  s.style.opacity = "0";
+  s.style.animation = `aparecer 0.5s ease forwards ${delayConstelacao}s`;
+
+  delayConstelacao += 0.15;
+
+  document.body.appendChild(s);
+  return s;
+}
+
+function conectar(a,b){
+  const linha = document.createElement("div");
+  linha.classList.add("linha");
+
+  const x1 = a.offsetLeft;
+  const y1 = a.offsetTop;
+  const x2 = b.offsetLeft;
+  const y2 = b.offsetTop;
+
+  const distancia = Math.hypot(x2-x1,y2-y1);
+  const angulo = Math.atan2(y2-y1,x2-x1)*(180/Math.PI);
+
+  linha.style.left = x1+"px";
+  linha.style.top = y1+"px";
+  linha.style.transform = `rotate(${angulo}deg)`;
+
+  document.body.appendChild(linha); 
+ 
+  let larguraAtual = 0;
+  const velocidade = distancia / 20;
+
+  function animar(){
+    larguraAtual += velocidade;
+    if(larguraAtual >= distancia){
+      linha.style.width = distancia + "px";
+      return;
+    }
+    linha.style.width = larguraAtual + "px";
+    requestAnimationFrame(animar);
+  }
+
+  requestAnimationFrame(animar);
+}
+
+let baseX = 15;
+let baseY = 60;
+let espaco = 10;
+
+function letraK(x){
+  let a = criarEstrela(x,baseY-8);
+  let b = criarEstrela(x,baseY);
+  let c = criarEstrela(x,baseY+8);
+  let d = criarEstrela(x+5,baseY-4);
+  let e = criarEstrela(x+5,baseY+4);
+  conectar(a,b); conectar(b,c);
+  conectar(b,d); conectar(b,e);
+}
+
+function letraA(x){
+  let topo = criarEstrela(x+4, baseY-8);
+  let esqBase = criarEstrela(x, baseY+8);
+  let dirBase = criarEstrela(x+8, baseY+8);
+  let barraEsq = criarEstrela(x+2.5, baseY);
+  let barraDir = criarEstrela(x+5.5, baseY);
+  conectar(esqBase, topo);
+  conectar(topo, dirBase);
+  conectar(barraEsq, barraDir);
+}
+
+function letraM(x){
+  let a = criarEstrela(x,baseY+8);
+  let b = criarEstrela(x,baseY-8);
+  let c = criarEstrela(x+3,baseY);
+  let d = criarEstrela(x+6,baseY-8);
+  let e = criarEstrela(x+6,baseY+8);
+  conectar(a,b); conectar(b,c);
+  conectar(c,d); conectar(d,e);
+}
+
+function letraI(x){
+  let a = criarEstrela(x,baseY-8);
+  let b = criarEstrela(x,baseY+8);
+  conectar(a,b);
+}
+
+function letraL(x){
+  let a = criarEstrela(x,baseY-8);
+  let b = criarEstrela(x,baseY+8);
+  let c = criarEstrela(x+6,baseY+8);
+  conectar(a,b); conectar(b,c);
+}
+
+function letraY(x){
+  let a = criarEstrela(x,baseY-8);
+  let b = criarEstrela(x+4,baseY);
+  let c = criarEstrela(x+8,baseY-8);
+  let d = criarEstrela(x+4,baseY+8);
+  conectar(a,b); conectar(c,b); conectar(b,d);
+}
+
+letraK(baseX);
+letraA(baseX+=espaco);
+letraM(baseX+=espaco);
+letraI(baseX+=espaco);
+letraL(baseX+=espaco);
+letraL(baseX+=espaco);
+letraY(baseX+=espaco);
+
+document.addEventListener("mousemove",(e)=>{
+  const x = (e.clientX/window.innerWidth - 0.5)*30;
+  const y = (e.clientY/window.innerHeight - 0.5)*30;
+  lua.style.transform = `translate(${x}px,${y}px)`;
+  nevoa.style.transform = `translate(${x/2}px,${y/2}px)`;
+});
+
+document.querySelectorAll(".const-star").forEach(star=>{
+  star.addEventListener("click",(e)=>{
+    e.stopPropagation();
+
+    const popup = document.getElementById("popup");
+    popup.innerText = "Meu sonho, minha esperança, meu futuro, minha melhor amiga, minha namorada, minha vida, minha pessoa favorita, simplesmente, Meu K 🩵";
+    popup.style.display = "block";
+
+    document.querySelectorAll(".const-star").forEach(s=>{
+      s.style.boxShadow = "0 0 30px white, 0 0 60px white";
+    });
+
+    setTimeout(()=>{
+      document.querySelectorAll(".const-star").forEach(s=>{
+        s.style.boxShadow = "";
+      });
+    },1500);
+  });
+});
+
+document.addEventListener("mousemove",(e)=>{
+  document.querySelectorAll(".star").forEach(star=>{
+    const rect = star.getBoundingClientRect();
+    const dx = e.clientX - rect.left;
+    const dy = e.clientY - rect.top;
+    const distancia = Math.sqrt(dx*dx + dy*dy);
+
+    if(distancia < 100){
+      star.style.transform = "scale(2)";
+      star.style.boxShadow = "0 0 15px white";
+    }else{
+      star.style.transform = "scale(1)";
+      star.style.boxShadow = "0 0 6px white";
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>

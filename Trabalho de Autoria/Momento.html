@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Momentos ❣️</title>
+
+<style>
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#68cdff,#8402c0);
+  font-family:'Segoe UI', sans-serif;
+  color:#7b2cbf;
+}
+
+.container{
+  max-width:1000px;
+  padding:40px;
+  text-align:center;
+}
+
+h1{
+  margin-bottom:40px;
+  font-size:2rem;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:30px;
+}
+
+.card{
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(15px);
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.4s;
+  cursor:pointer;
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+  transition:0.4s;
+}
+
+.card video{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+  transition:0.4s;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card h2{
+  margin:10px 0;
+}
+
+.card p{
+  font-size:0.95rem;
+}
+
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card:hover img{
+  transform: scale(1.05);
+}
+
+.card:hover video{
+  transform: scale(1.05);
+}
+
+.voltar{
+  margin-top:40px;
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:#8573ff;
+  color:white;
+  cursor:pointer;
+}
+
+.voltar:hover{
+  transform:scale(1.05);
+}
+
+#overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s ease;
+  z-index:999;
+}
+
+#overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+#overlay-content img,
+#overlay-content video{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+@media (max-width: 900px){
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px){
+  .grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+    
+<div class="container">
+
+<h1>💫 Nossos Momentos</h1>
+<h1>💜 Muitas coisas acontecem em 3 Meses! 🩵</h1>
+<audio id="musica" loop>
+<source src="Undertale.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="grid">
+
+  <div class="card">
+  <video autoplay muted loop playsinline>
+    <source src="Dança.mp4" type="video/mp4">
+  </video>
+  <div class="card-content">
+    <h2>💃 Dança da Chuva 🕺</h2>
+    <p>O mais engraçado é que realmente choveu no dia, deu bom demais ✌️</p>
+  </div>
+  </div>
+
+  <div class="card">
+    <img src="Fotofofa.jpeg">
+    <div class="card-content">
+      <h2>🌙 Estrela da Noite ⭐</h2>
+      <p>Desde o início eu sempre soube que você brilharia na apresentação, e dito e feito :3</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Cesar.jpeg">
+    <div class="card-content">
+      <h2>👻 Enigma de César 🧿</h2>
+      <p>O que iniciou essa fase do nosso relacionamento em geral, césar soube :D</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Slaa.png">
+    <div class="card-content">
+      <h2> 💀 What? 😱 </h2>
+      <p>Contraturno, não se sabe o contexto, apenas ??????</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Arremaria.jpeg">
+    <div class="card-content">
+      <h2> 🥶 Seriedade 🥶 </h2>
+      <p>Chega me assustei com o modo sério 🗿</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Presente.jpeg">
+    <div class="card-content">
+      <h2> 🎁 Os Tesouros ✨ </h2>
+      <p>Ainda aguardo os próximos tesouros >:3</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Estrela.jpeg">
+    <div class="card-content">
+      <h2>🏳️ A Paz 🏳️ </h2>
+      <p>Simboliza a paz, após a resolução de um conflito 🫶</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Autismo.jpeg">
+    <div class="card-content">
+      <h2> 🤖 Preparativo Interclasse 🔥 </h2>
+      <p>Quando a gente ficou pra terminar as coisas do interclasse, to autista 🥶</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Minecraft.jpeg">
+    <div class="card-content">
+      <h2> 🎂 Aniversário da Minha Musa ✨ </h2>
+      <p>Realmente espero que você tenha boas lembranças desse aniversário, amei passar esse dia com você e espero te fazer feliz em muios outros aniversários 💜 </p>
+    </div>
+  </div>
+
+</div>
+
+<button class="voltar" onclick="window.location.href='TrabalhoJS.html'">
+⬅ Voltar
+</button>
+
+</div>
+
+<div id="overlay">
+  <div id="overlay-content"></div>
+</div>
+
+<script>
+
+const cards = document.querySelectorAll(".card");
+const overlay = document.getElementById("overlay");
+const overlayContent = document.getElementById("overlay-content");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+
+    overlayContent.innerHTML = "";
+
+    const img = card.querySelector("img");
+    const video = card.querySelector("video");
+
+    if(img){
+      const novaImg = document.createElement("img");
+      novaImg.src = img.src;
+      overlayContent.appendChild(novaImg);
+    }
+
+    if(video){
+      const novoVideo = document.createElement("video");
+      novoVideo.src = video.querySelector("source").src;
+      novoVideo.controls = true;
+      novoVideo.autoplay = true;
+      overlayContent.appendChild(novoVideo);
+    }
+
+    overlay.classList.add("active");
+  });
+});
+
+overlay.addEventListener("click", () => {
+  overlay.classList.remove("active");
+  overlayContent.innerHTML = "";
+});
+
+const musica = document.getElementById("musica");
+
+document.body.addEventListener("click", function iniciarMusica(){
+    musica.play();
+    document.body.removeEventListener("click", iniciarMusica);
+});
+
+</script>
+
+</body>
+</html> 

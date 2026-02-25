@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Nossa História 💖</title>
+
+<style>
+
+html, body{
+margin:0;
+padding:0;
+height:100%;
+}
+
+button, #explicacao {
+  text-shadow:
+    0 0 5px #00fffb,
+    0 0 10px #005b97,
+    0 0 20px rgba(30, 165, 255, 0.6);
+}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#a18cd1,#fbc2eb);
+font-family:'Segoe UI', sans-serif;
+color:white;
+text-align:center;
+overflow:hidden;
+position:relative;
+}
+
+.coracao-fundo{
+position:fixed;
+top:58%;
+left:50%;
+transform:translate(-50%, -50%) rotate(-45deg);
+width:450px;
+height:450px;
+background:#8fd3ff;
+opacity:0.65;
+animation:pulsar 4s ease-in-out infinite;
+z-index:0;
+pointer-events:none;
+}
+
+.coracao-fundo::before,
+.coracao-fundo::after{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#8fd3ff;
+border-radius:50%;
+}
+
+.coracao-fundo::before{
+top:-225px;
+left:0;
+}
+
+.coracao-fundo::after{
+left:225px;
+top:0;
+}
+
+@keyframes pulsar{
+0%{ transform:translate(-50%, -50%) rotate(-45deg) scale(1); }
+50%{ transform:translate(-50%, -50%) rotate(-45deg) scale(1.08); }
+100%{ transform:translate(-50%, -50%) rotate(-45deg) scale(1); }
+}
+
+.container{
+position:relative;
+z-index:2;
+max-width:700px;
+padding:40px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(15px);
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,255,255,0.4);
+}
+
+h1{
+  margin-bottom:25px;
+  font-size:2rem;
+  font-weight:bold;
+}
+
+.titulo-texto{
+  background: linear-gradient(90deg, #9d4edd, #c77dff, #7b2cbf);
+  background-size: 200% 200%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: brilhoTitulo 4s ease-in-out infinite;
+}
+
+.emoji {
+  background: none;
+  color: initial;
+  -webkit-text-fill-color: initial;
+}
+
+button{
+display:block;
+width:100%;
+margin:10px 0;
+padding:15px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+background:white;
+color:#7b2cbf;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px white;
+}
+
+#explicacao{
+margin-top:20px;
+min-height:80px;
+font-size:1.1rem;
+}
+
+.voltar{
+background:#ff4e50;
+color:white;
+}
+
+.fade-out{
+opacity:0;
+transition: opacity 0.6s ease;
+pointer-events:none;
+}
+
+.fade-in{
+opacity:1;
+transition: opacity 0.6s ease;
+}
+
+#opcoes{
+transition: opacity 0.6s ease;
+}
+
+body{
+box-shadow:
+inset 0 0 120px rgba(143, 211, 255, 0.6),
+inset 0 0 250px rgba(143, 211, 255, 0.4);
+}
+
+@keyframes brilhoBorda{
+0%{
+box-shadow: inset 0 0 80px rgba(143, 211, 255, 0.4);
+}
+50%{
+box-shadow: inset 0 0 160px rgba(143, 211, 255, 0.8);
+}
+100%{
+box-shadow: inset 0 0 80px rgba(143, 211, 255, 0.4);
+}
+}
+
+body{
+color:#7b2cbf;
+}
+
+.Image{
+  position: fixed;
+  bottom: 20px;
+  height: 420px;
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.Image:first-of-type{
+  left: 40px;
+}
+
+.Image:last-of-type{
+  right: -70px;
+  height: 520px; 
+  bottom: -50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="coracao-fundo"></div>
+
+<img src="Himmel.png" class="Image">
+<img src="Frieren.png" class="Image">
+
+<audio id="musica" loop>
+<source src="Journey.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  
+<h1>
+  <span class="emoji">📖</span>
+  <span class="titulo-texto">Nossa História</span>
+</h1>
+
+<div id="opcoes">
+    <button onclick="mostrar(1)">📅 O Dia Que Tudo Começou</button>
+    <button onclick="mostrar(2)">💬 A Primeira Conversa</button>
+    <button onclick="mostrar(3)">😊 O Primeiro Sorriso</button>
+    <button onclick="mostrar(4)">💖 Quando Percebi</button>
+</div>
+
+<div id="explicacao"></div>
+
+<button onclick="voltar()" class="voltar">⬅ Voltar ao Menu</button>
+</div>
+
+<script>
+
+function digitarTexto(texto, elemento, velocidade = 15){
+  elemento.innerHTML = "";
+  let i = 0;
+
+  function escrever(){
+    if(i < texto.length){
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escrever, velocidade);
+    }
+  }
+
+  escrever();
+}
+
+function mostrar(opcao){
+
+const explicacao = document.getElementById("explicacao");
+const opcoes = document.getElementById("opcoes");
+const voltarBtn = document.querySelector(".voltar");
+
+opcoes.classList.add("fade-out");
+
+setTimeout(() => {
+opcoes.style.display = "none";
+}, 600);
+
+voltarBtn.textContent = "⬅ Voltar para as Histórias";
+
+if(opcao === 1){
+digitarTexto(`Em uma manhã ensolarada, uma das comandantes do esquadrão de cavaleiros adentrou a sala, com sua personalidade vibrante logo cedo, a mesma apresentou um programa que valeria pontos em meio a escola onde um jovem cavaleiro estudava, como sempre, a mesma resolveu incluir a turma por inteiro na atividade, querendo que o máximo de pessoas participassem, o cavaleiro logo apertou as mãos de seu amigo que se sentava atrás do mesmo, já dispostos a formar um grupo onde estivessem pareados, ao desenrolar de conversas, todos da sala formaram seus grupo por completo, menos o do jovem cavaleiro, ainda faltava um membro para completar o mesmo, observando a classe, não parecia haver mais ninguém, mas, ao olhar para sua esquerda, o mesmo notou uma figura encapuzada que não parecia ter um grupo, ao se aproximar da figura, o mesmo notou, era uma... Donzela?`, explicacao);
+}
+
+if(opcao === 2){
+digitarTexto(`Após o convite, a desconhecida donzela aceitou adentrar ao grupo, completando o esquadrão para conquistar os pontos necessários, durante o trabalho, todos os membros deveriam ficar no campo após o fechamento das aulas, o jovem cavaleiro, começou a caminhar pelo local como de costume, descobrindo o novo local, mas o mesmo parou após ver novamente a donzela, a mesma estava se alimentando para a longa tarde que iria vir, embora tímido e um pouco nervoso, o cavaleiro se aproximou para conversar com a mesma, sobre o programa e sobre a escola em geral, até que durante a conversa por um acaso, o mesmo notou que ambos compartilhavam de gostos semelhantes e diferentes, embora aquela fosse a primeira conversa, tal jovem notou que realmente conseguiu se conectar a aquela mulher enquanto dialogaram, o cavaleiro se via pensando naquela garota mais que o normal conforme os dias de estudo e trabalho prosseguiram, ambos conseguiram o contato do outro através de mensagens destinadas ao grupo em geral e pássaros correios chamados Zhap-s, os mesmos marcavam de se encontrar após as aulas todos os dias após as aulas, junto do outro cavaleiro que conversava com o jovem, para jogar um jogo chamado Esquecidos, comum na época, onde se tratava basicamente de um Pega-Pega onde o perseguidor precisava neutralizar os participantes, o jovem via aquelas ocasiões como uma forma boa de passar o tempo com a donzela, até que novas palpitações ocorriam no coração do mesmo...`, explicacao);
+}
+
+if(opcao === 3){
+digitarTexto(`Fale sobre o sorriso que te conquistou, o momento que ficou na memória.`, explicacao);
+}
+
+if(opcao === 4){
+digitarTexto(`Aqui você explica quando percebeu que ela era diferente, especial, única.`, explicacao);
+}
+
+}
+
+function voltar(){
+
+const opcoes = document.getElementById("opcoes");
+const explicacao = document.getElementById("explicacao");
+const voltarBtn = document.querySelector(".voltar");
+
+if(opcoes.style.display === "none"){
+
+explicacao.innerHTML = "";
+
+opcoes.style.display = "block";
+
+setTimeout(() => {
+opcoes.classList.remove("fade-out");
+opcoes.classList.add("fade-in");
+}, 50);
+
+voltarBtn.textContent = "⬅ Voltar ao Menu";
+
+}else{
+window.location.href = "TrabalhoJS.html";
+}
+
+}
+
+const musica = document.getElementById("musica");
+
+document.body.addEventListener("click", function iniciarMusica(){
+    musica.play();
+    document.body.removeEventListener("click", iniciarMusica);
+});
+
+</script>
+
+</body>
+</html>

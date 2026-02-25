@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te Amo 🩵</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+overflow:hidden;
+color:white;
+text-align:center;
+animation:fadeIn 2s ease forwards;
+position:relative;
+}
+
+.container{
+max-width:700px;
+padding:50px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(18px);
+border-radius:30px;
+box-shadow:0 0 60px rgba(255,255,255,0.5);
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:25px;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+#mensagem{
+font-size:1.2rem;
+line-height:1.6;
+min-height:120px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+font-size:1rem;
+cursor:pointer;
+background:white;
+color:#ff4e50;
+font-weight:bold;
+transition:0.3s;
+margin:8px;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px white;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.95);}
+to{opacity:1; transform:scale(1);}
+}
+
+.pokemon{
+position:absolute;
+opacity:0.9;
+animation:flutuar 4s ease-in-out infinite;
+z-index:1;
+}
+
+.eevee{
+bottom:20px;
+right:40px;
+width:190px;
+}
+
+.chimecho{
+left:40px;
+top:50%;
+width:160px;
+--flip:-1;
+}
+
+.absol{
+top:40px;
+right:60px;
+width:170px;
+}
+
+@keyframes flutuar{
+0%{ transform:translateY(0) scaleX(var(--flip,1)); }
+50%{ transform:translateY(-18px) scaleX(var(--flip,1)); }
+100%{ transform:translateY(0) scaleX(var(--flip,1)); }
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:subir 4s linear forwards;
+opacity:0.8;
+z-index:1;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh) scale(1.5);
+opacity:0;
+}
+}
+
+@keyframes brilhoAlternado {
+0%{
+box-shadow: inset 0 0 0px rgba(168,85,247,0);
+}
+25%{
+box-shadow: inset 0 0 200px rgba(168,85,247,0.45);
+}
+50%{
+box-shadow: inset 0 0 0px rgba(125,211,252,0);
+}
+75%{
+box-shadow: inset 0 0 200px rgba(125,211,252,0.45);
+}
+100%{
+box-shadow: inset 0 0 0px rgba(168,85,247,0);
+}
+}
+
+.brilhar{
+animation: brilhoAlternado 2s ease-in-out infinite;
+}
+
+@keyframes zoomRomantico {
+0%{ transform:scale(1); }
+50%{ transform:scale(1.03); }
+100%{ transform:scale(1); }
+}
+
+.zoom{
+animation: zoomRomantico 5s ease-in-out forwards;
+}
+
+.glow{
+box-shadow: 0 0 80px rgba(255,255,255,0.8),
+            0 0 40px rgba(168,85,247,0.6),
+            0 0 40px rgba(125,211,252,0.6);
+transition: box-shadow 0.5s ease;
+}
+
+.overlay-brilho{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+opacity:0;
+z-index:1; 
+
+background: radial-gradient(circle at center,
+rgba(168,85,247,0.6) 0%,
+rgba(168,85,247,0.4) 30%,
+transparent 70%);
+
+transition: opacity 0.5s ease;
+}
+
+@keyframes alternarCores {
+0%{
+background: radial-gradient(circle at center,
+rgba(168,85,247,0.6),
+transparent 70%);
+}
+50%{
+background: radial-gradient(circle at center,
+rgba(125,211,252,0.6),
+transparent 70%);
+}
+100%{
+background: radial-gradient(circle at center,
+rgba(168,85,247,0.6),
+transparent 70%);
+}
+}
+
+.overlay-ativo{
+opacity:1;
+animation: alternarCores 2s infinite ease-in-out;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay-brilho" id="overlay"></div>
+<div class="container">
+<h1>💖 Uma Mensagem Para Meu Sonho 💖</h1>
+
+<div id="mensagem"></div>
+
+<button onclick="mostrarFinal()">Clique aqui 💌</button>
+<button onclick="voltarMenu()" class="voltar">⬅ Voltar ao Menu 💖</button>
+</div>
+
+<audio id="musica" loop>
+<source src="Miku.mp3" type="audio/mpeg">
+</audio>
+
+<img src="Eevee.gif" class="pokemon eevee">
+<img src="Chimecho.gif" class="pokemon chimecho">
+<img src="Absol.gif" class="pokemon absol">
+
+<script>
+
+const texto = "Desde que você entrou na minha vida, tudo ficou mais leve, mais bonito e mais especial. Você é a melhor parte dos meus dias, meu sorriso favorito e a razão da minha felicidade";
+const elemento = document.getElementById("mensagem");
+const musica = document.getElementById("musica");
+
+let index = 0;
+
+function escreverTexto(){
+if(index < texto.length){
+elemento.textContent += texto.charAt(index);
+index++;
+setTimeout(escreverTexto, 40);
+}
+}
+
+window.onload = () => {
+escreverTexto();
+
+document.body.addEventListener("click", () => {
+musica.play().catch(()=>{});
+}, { once: true });
+
+}
+
+const overlay = document.getElementById("overlay");
+
+function mostrarFinal(){
+
+elemento.innerHTML = "✨ Eu só quero que você saiba que você é incrível, especial e única pra mim. pretendo que muitos outros dias como esse venham a ocorrer e que a gente ainda possa aproveitar muito do que a vida tem a oferecer, principalmente ao seu lado como principal companhia, te amo paçoquinha, quero permanecer com você para todo o sempre, enquanto eu ainda houver um batimento, meu coração sempre clamará por você, docita, eu diria que você facilmente é a melhor coisa que já ocorreu em minha existência, sorte tão grande que nem pode ser medida em porcentagens, Obrigado por existir. 💖";
+
+gerarCoracoes();
+
+overlay.classList.add("overlay-ativo");
+
+document.body.classList.add("zoom");
+
+document.querySelector(".container").classList.add("glow");
+
+setTimeout(() => {
+overlay.classList.remove("overlay-ativo");
+document.body.classList.remove("zoom");
+document.querySelector(".container").classList.remove("glow");
+}, 60000);
+
+}
+
+function voltarMenu(){
+    window.location.href = "TrabalhoJS.html";
+}
+
+function gerarCoracoes(){
+
+    for(let i = 0; i < 70; i++) {
+
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "🩵";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+}
+</script>
+
+</body>
+</html>
